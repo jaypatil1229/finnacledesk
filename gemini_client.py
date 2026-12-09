@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from langsmith import traceable
-from tenacity import retry, stop_after_attempt, wait_exponential
+from tenacity import retry, stop_after_attempt, wait_exponential, RetryError
 
 load_dotenv()  # the keys come from .env; never print them
 
@@ -49,4 +49,61 @@ def call_gemini(message_text: str, system_instruction: str) -> dict:
       usage_metadata (prompt_token_count, candidates_token_count, total_token_count);
     - duration: the seconds the call took, including any retries.
     """
-    raise NotImplementedError("Module 1: fill in call_gemini()")
+    # Step 2: Record start time and call helper with retry logic
+    start_time = time.time()
+    
+    try:
+        # Call the helper function that has retry logic
+        result = _make_gemini_call(message_text, system_instruction)
+        
+        # Step 5: Calculate total duration including all retries
+        duration = time.time() - start_time
+        
+        # Add duration to the result
+        result["duration"] = duration
+        
+        return result
+        
+    except RetryError as e:
+        # Step 2: After 3 failures, convert RetryError to GeminiAPIError
+        raise GeminiAPIError("Failed to reach Gemini after 3 attempts")
+
+
+# Step 1: Helper function with retry decorator
+@retry(stop=stop_after_attempt(3), wait=wait_exponential(multiplier=1, min=1, max=4))
+def _make_gemini_call(message_text: str, system_instruction: str) -> dict:
+    """Helper function that makes the actual API call with retry logic.
+    
+    This function is separate from call_gemini() so we can:
+    - Keep the @traceable decorator on the main function unchanged
+    - Apply @retry to this helper to handle automatic retries
+    - Measure total duration in the outer function across all retry attempts
+    """
+    # Step 3: Create client and make API call
+    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    config = types.GenerateContentConfig(system_instruction=system_instruction)
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=message_text,
+        config=config
+    )
+    
+    # Step 4: Extract response data
+    # Get reply text, return empty string if none
+    reply = response.text if response.text else ""
+    
+    # Get usage metadata from response
+    usage = response.usage_metadata
+    
+    # Map token counts to our field names
+    usage_metadata = {
+        "input_tokens": usage.prompt_token_count,
+        "output_tokens": usage.candidates_token_count,
+        "total_tokens": usage.total_token_count
+    }
+    
+    # Return dict with reply and usage_metadata (duration added by caller)
+    return {
+        "reply": reply,
+        "usage_metadata": usage_metadata
+    }

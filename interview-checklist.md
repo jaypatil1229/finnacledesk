@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. The user enters a message on the chat page, which is sent to the FastAPI server. The handle() function processes the request and calls call_gemini() to get an answer from Gemini. We keep these parts separate so that the application is easier to maintain, test and improve without affecting other components.
 2.
 3.
 4. When the Gemini API fails, the application tries again upto 3 times, each time with increasing wait time, such as 1 second, 2 seconds between attempts. While I was testing Gemini API returned 429 - rate limit error due to too many requests from same wifi in lab, but the second attempt succeeded. If all attempts are failed system shows error friendly message instead of crashing, I tested this behaviour by repeatedly sending requests and it returned friendly message. Also I tested the system against "No Internet" by turning off WiFi, chatbot displayed "I apologize, but I'm having trouble connecting right now. Please try again in a moment." which is intended behaviour as per requirements.
-5.
+5. In Module 1, we send the user's message and a system instruction to Gemini. We use fictional employee data instead of real personal information. API keys are stored privately in the .env file and are never included in prompts or committed to GitHub. So that keys are remain safe.
 6.
 7. The cost of one call depends on the number of input tokens and number of output tokens, for the question I asked in the chatbot "What is FinnacleDesk?", the total tokens were 82 tokens, and it took 810ms(0.8s). The token count were taken from Gemini's response containg usage_metadata and system is not assuming any values.
-8.
+8. I implemented the Gemini API integration in call_gemini() with automatic retries, token tracking, response timing and error handling. I followed the G.U.I.D.E. workflow using Kiro, starting with requirements and planning before implementation and testing. My application successfully passed all 7 setup verification checks. Also I tested working manually on chat interface which returns proper results.

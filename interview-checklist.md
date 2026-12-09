@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. When the Gemini API fails, the application tries again upto 3 times, each time with increasing wait time, such as 1 second, 2 seconds between attempts. While I was testing Gemini API returned 429 - rate limit error due to too many requests from same wifi in lab, but the second attempt succeeded. If all attempts are failed system shows error friendly message instead of crashing, I tested this behaviour by repeatedly sending requests and it returned friendly message. Also I tested the system against "No Internet" by turning off WiFi, chatbot displayed "I apologize, but I'm having trouble connecting right now. Please try again in a moment." which is intended behaviour as per requirements.
 5.
 6.
-7.
+7. The cost of one call depends on the number of input tokens and number of output tokens, for the question I asked in the chatbot "What is FinnacleDesk?", the total tokens were 82 tokens, and it took 810ms(0.8s). The token count were taken from Gemini's response containg usage_metadata and system is not assuming any values.
 8.

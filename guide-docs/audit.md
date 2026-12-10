@@ -233,3 +233,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Updated guide-state.md to Finish stage; preparing to stage files and check for keys
 **Decision:** Running git operations as requested
 
+## Finish, 2026-12-10T11.26.56Z
+**Student said:** (continuing)
+**Done:** Staged 7 files (claim_rules.py + 6 guide-docs), key check found nothing, committed with message "Module 4: deciding a claim in code" (commit 66420ff)
+**Decision:** Module 4 complete
+

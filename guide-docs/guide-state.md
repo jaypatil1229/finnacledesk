@@ -1,7 +1,7 @@
 # G.U.I.D.E. State: Module 6
 
-**Current stage:** Code and test run (complete, moving to Finish)
+**Current stage:** Finish (complete)
 
-**Stages completed:** Start, Requirements, Execution plan, Code generation plan, Code and test run
+**Stages completed:** Start, Requirements, Execution plan, Code generation plan, Code and test run, Finish
 
-**Next:** Finish
+**Module 6 complete.**

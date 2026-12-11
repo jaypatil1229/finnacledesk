@@ -93,3 +93,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "are you done with code implementation?"
 **Done:** Added both cases to evals/scenarios.yaml. All tests pass: module 6 tests (3 passed), full eval suite (14 of 14 passed with 0% hallucination rate, $0.0090 cost, 3.73s median latency), and all 62 tests across all modules.
 **Decision:** Code implementation complete. Student will run manual done checks, then moving to Finish.
+
+## Finish, 2026-12-11T09:02:06Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI"."
+**Done:** Updated guide-state.md and audit.md. Ran key check on staged files: no keys found. Committed 8 files (evals/scenarios.yaml and 7 guide-docs files) with message "Module 6: evals in CI".
+**Decision:** Module 6 complete.
